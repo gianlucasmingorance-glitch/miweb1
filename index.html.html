@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>IP</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    font-family: -apple-system, BlinkMacSystemFont, Arial;
+    overflow: hidden;
+    color: white;
+    user-select: none;
+}
+
+/* ESTILOS DE ALERTAS REALISTAS */
+.popup {
+    position: absolute;
+    width: auto;
+    min-width: 260px;
+    max-width: 360px;
+    padding: 15px 18px;
+    border-radius: 14px;
+    font-size: 15px;
+    line-height: 1.45;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.40);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.style1 { background: rgba(250,250,250,0.92); color:#111; }  
+.style2 { background: rgba(60,60,60,0.95); color:white; }    
+.style3 { background: rgba(215,215,215,0.95); color:#111; } 
+.style4 { background: rgba(32,45,65,0.95); color:white; }   
+.style5 { background: rgba(0,0,0,0.78); color:white; }      
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* Banner tipo anuncio */
+#ad-banner {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 80px;
+    background: #ffffff;
+    color: #111;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid #999;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.6);
+}
+
+#ad-banner strong {
+    color: #007aff;
+}
+
+/* IP Y TIMER */
+h1, #ip, #timer {
+    text-align: center;
+}
+#ip { font-size: 50px; font-weight: bold; margin-bottom: 20px; }
+#timer { font-size: 60px; font-weight: bold; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Analizando vulnerabilidades…</h1>
+<div id="ip"></div>
+<div id="timer">2:00</div>
+
+<!-- Banner inferior -->
+<div id="ad-banner">
+    <strong>ALERTA DE SEGURIDAD:</strong>&nbsp;Tu IP está siendo rastreada. Instala VPN para proteger tu identidad.
+</div>
+
+<script>
+// ---------------- IP FALSA ----------------
+const ips = [
+"102.44.88.13","54.229.110.92","190.22.67.201","73.144.56.9",
+"88.120.44.31","177.200.13.55","201.98.144.223","152.14.77.65",
+"198.33.120.9","66.241.10.74"
+];
+document.getElementById("ip").innerText = ips[Math.floor(Math.random()*ips.length)];
+
+
+// ---------------- TIMER SIN REDIRECCIÓN ----------------
+let segundos = 120;
+function actualizar() {
+    let m = Math.floor(segundos / 60);
+    let s = segundos % 60;
+    if (s < 10) s = "0" + s;
+
+    document.getElementById("timer").innerText = `${m}:${s}`;
+
+    if (segundos > 0) {
+        segundos--;
+        setTimeout(actualizar, 1000);
+    }
+}
+actualizar();
+
+
+// ---------------- ALERTAS REALISTAS ----------------
+
+const mensajes = [
+    "⚠️ Se detectó actividad remota no autorizada en tu dispositivo.",
+    "⚠️ Tu tráfico de red no está cifrado. Riesgo crítico de hackeo.",
+    "⚠️ Intento de acceso a tus fotos y archivos recientes.",
+    "⚠️ Dirección IP expuesta públicamente. Recomendación: VPN inmediata.",
+    "⚠️ Software malicioso detectado ejecutándose en segundo plano."
+];
+
+const estilos = ["style1","style2","style3","style4","style5"];
+
+// distribución: 5, 3, 2, 4, 1 veces
+const repeticiones = [5,3,2,4,1];
+
+function crearPopup(texto, estilo){
+    const p = document.createElement("div");
+    p.className = "popup " + estilo;
+    p.innerText = texto;
+
+    const ancho = Math.random() * 60 + 260;
+    p.style.width = ancho + "px";
+
+    p.style.top = Math.random() * (window.innerHeight - 250) + "px";
+    p.style.left = Math.random() * (window.innerWidth - ancho - 25) + "px";
+
+    document.body.appendChild(p);
+}
+
+for (let i = 0; i < mensajes.length; i++) {
+    for (let j = 0; j < repeticiones[i]; j++) {
+        setTimeout(() => {
+            crearPopup(
+                mensajes[i],
+                estilos[Math.floor(Math.random()*estilos.length)]
+            );
+        }, Math.random() * 8000);
+    }
+}
+</script>
+
+</body>
+</html>
